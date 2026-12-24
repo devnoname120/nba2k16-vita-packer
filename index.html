@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NBA 2K16 PS Vita Data Packer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill pill-privacy">Runs in your browser, nothing is uploaded</span>
+        <span id="engineBadge" class="pill pill-loading">
+          <span class="dot"></span>
+          <span id="engineText">Loading&hellip;</span>
+        </span>
+      </div>
+      <h1>NBA 2K16<br /><span>PS Vita Data Packer</span></h1>
+      <p class="subtitle">
+        Select your own NBA 2K16 <code>.ipa</code> and get the <code>nba2k16.psarc</code> file the PS Vita port needs.
+        The 64-bit code and game data are removed, which halves the size.
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="step1-title">
+      <div class="card-head">
+        <span class="step-num">1</span>
+        <div>
+          <h2 id="step1-title">Select Your <code>.ipa</code> File</h2>
+          <p class="muted">It must be NBA 2K16 v1.06, decrypted and unmodified. Other files are rejected.</p>
+        </div>
+      </div>
+
+      <div class="drop-grid single">
+        <div class="dropzone" id="dropIpa" tabindex="0" role="button" aria-label="Select the NBA 2K16 IPA">
+          <input type="file" id="fileIpa" accept=".ipa,.zip" hidden />
+          <div class="dz-header">
+            <span class="dz-title">NBA 2K16 IPA <small>(v1.06)</small></span>
+            <button type="button" class="btn-clear" id="clearIpa" hidden>Clear</button>
+          </div>
+          <div class="dz-body" id="bodyIpa">
+            <div class="dz-icon">&#127936;</div>
+            <div class="dz-prompt">Drop the IPA here or <strong>click to browse</strong></div>
+            <div class="dz-sub"><code>com.2ksports.nba2k16</code>, about 3.3 GB</div>
+          </div>
+          <div class="dz-status" id="statusIpa" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="step2-title">
+      <div class="card-head">
+        <span class="step-num">2</span>
+        <div>
+          <h2 id="step2-title">Build <code>nba2k16.psarc</code></h2>
+          <p class="muted">You need 1.7 GB of free disk space, or twice that in Firefox and Safari.</p>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="buildBtn" class="btn-primary" disabled>Build nba2k16.psarc</button>
+        <button type="button" id="downloadBtn" class="btn-secondary" hidden>Download again</button>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap" hidden>
+        <div class="progress-top">
+          <span id="progressLabel">Building&hellip;</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="resultBox" class="result-box" role="status" hidden></div>
+      <div id="errorBox" class="error-box" role="alert" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="step3-title">
+      <div class="card-head">
+        <span class="step-num">3</span>
+        <div>
+          <h2 id="step3-title">Install on Your PS Vita</h2>
+          <p class="muted">Only two files are needed on the console.</p>
+        </div>
+      </div>
+
+      <ol class="install-steps">
+        <li>Install <code>nba2k16.vpk</code> with <strong>VitaShell</strong>.</li>
+        <li>Copy the file to <code>ux0:data/nba2k16/nba2k16.psarc</code> over USB or FTP. Keep the exact name.</li>
+        <li>Start <strong>NBA 2K16</strong> from the LiveArea.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

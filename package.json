@@ -1,0 +1,16 @@
+{
+  "name": "nba2k16-vita-packer",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "python3 -m http.server --bind 127.0.0.1 8016",
+    "test": "node --test tests/*.test.js",
+    "build": "node tests/build.js",
+    "test:port": "python3 tests/compare_with_port.py",
+    "test:browser": "node tests/browser.js"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0"
+  }
+}
