@@ -9,8 +9,8 @@ rejected with a reason. It works in current Chrome, Edge, Firefox and Safari and
 
 Copy the result to `ux0:data/nba2k16/nba2k16.psarc`.
 
-> The port's loader does not look for that name yet. Until it does, name the file `NBA 2K16.app.psarc` in the
-> same folder.
+> This needs a port build from mach-o-vita commit `f67ebffcb` or later. Earlier builds can't run the game from an
+> archive, whatever its name.
 
 ## What it changes
 
