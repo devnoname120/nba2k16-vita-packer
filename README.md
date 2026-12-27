@@ -1,7 +1,7 @@
 # NBA 2K16 PS Vita Data Packer
 
 A web page that turns your own NBA 2K16 iOS IPA into the `nba2k16.psarc` file the PS Vita port
-([mach-o-vita](https://github.com/devnoname120/mach-o-vita)) reads. Everything runs in your browser:
+reads. Everything runs in your browser:
 nothing is uploaded, and this repository contains no game files.
 
 You need NBA 2K16 **v1.06** (`com.2ksports.nba2k16`, build 1.0.64923), decrypted and unmodified. Other files are
@@ -9,8 +9,13 @@ rejected with a reason. It works in current Chrome, Edge, Firefox and Safari and
 
 Copy the result to `ux0:data/nba2k16/nba2k16.psarc`.
 
-> This needs a port build from mach-o-vita commit `f67ebffcb` or later. Earlier builds can't run the game from an
-> archive, whatever its name.
+Use the current release of the port. Early builds can't run the game from an archive, whatever its name.
+
+The console also needs:
+
+- `kubridge.skprx`, `ttbr_remap.skprx` (version 2 or later) and `CapUnlocker.skprx` in `ur0:tai/`, each listed once
+  under `*KERNEL` in `ur0:tai/config.txt`
+- the shader compiler, `ur0:data/libshacccg.suprx`
 
 ## What it changes
 

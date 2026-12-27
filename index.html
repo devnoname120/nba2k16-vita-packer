@@ -84,13 +84,18 @@
         <span class="step-num">3</span>
         <div>
           <h2 id="step3-title">Install on Your PS Vita</h2>
-          <p class="muted">Only two files are needed on the console.</p>
+          <p class="muted">Tested on firmware 3.65. The plugins only need installing once.</p>
         </div>
       </div>
 
       <ol class="install-steps">
-        <li>Install <code>nba2k16.vpk</code> with <strong>VitaShell</strong>.</li>
-        <li>Copy the file to <code>ux0:data/nba2k16/nba2k16.psarc</code> over USB or FTP. Keep the exact name.</li>
+        <li>Copy these plugins to <code>ur0:tai/</code>: <code>kubridge.skprx</code>, <code>ttbr_remap.skprx</code>
+          (version 2 or later) and <code>CapUnlocker.skprx</code>.</li>
+        <li>In <code>ur0:tai/config.txt</code>, add each one under <code>*KERNEL</code>, for example
+          <code>ur0:tai/kubridge.skprx</code>. List each plugin only once.</li>
+        <li>Make sure the shader compiler is at <code>ur0:data/libshacccg.suprx</code>, then restart the console.</li>
+        <li>Install the current <code>nba2k16.vpk</code> with <strong>VitaShell</strong>.</li>
+        <li>Copy the file you built to <code>ux0:data/nba2k16/nba2k16.psarc</code> over USB or FTP. Keep the exact name.</li>
         <li>Start <strong>NBA 2K16</strong> from the LiveArea.</li>
       </ol>
     </section>
