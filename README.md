@@ -13,8 +13,9 @@ Use the current release of the port. Early builds can't run the game from an arc
 
 The console also needs:
 
-- `kubridge.skprx`, `ttbr_remap.skprx` (version 2 or later) and `CapUnlocker.skprx` in `ur0:tai/`, each listed once
-  under `*KERNEL` in `ur0:tai/config.txt`
+- [`kubridge.skprx`](https://github.com/bythos14/kubridge/releases/tag/v0.3.1_hotfix),
+  [`ttbr_remap.skprx`](https://github.com/devnoname120/ttbr_remap/releases/latest) and `CapUnlocker.skprx` in
+  `ur0:tai/`, each listed once under `*KERNEL` in `ur0:tai/config.txt`
 - the shader compiler, `ur0:data/libshacccg.suprx`
 
 ## What it changes
