@@ -9,7 +9,7 @@ rejected with a reason. It works in current Chrome, Edge, Firefox and Safari and
 
 Copy the result to `ux0:data/nba2k16/nba2k16.psarc`.
 
-Use the current release of the port. Early builds can't run the game from an archive, whatever its name.
+Use version 02.00 or later of the port. The page also explains how to install mods. Early builds can't run the game from an archive, whatever its name.
 
 The console also needs:
 

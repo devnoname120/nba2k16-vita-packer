@@ -95,10 +95,49 @@
         <li>In <code>ur0:tai/config.txt</code>, add each one under <code>*KERNEL</code>, for example
           <code>ur0:tai/kubridge.skprx</code>. List each plugin only once.</li>
         <li>Make sure the shader compiler is at <code>ur0:data/libshacccg.suprx</code>, then restart the console.</li>
-        <li>Install the current <code>nba2k16.vpk</code> with <strong>VitaShell</strong>.</li>
+        <li>Install <code>nba2k16.vpk</code>, version 02.00 or later, with <strong>VitaShell</strong>.</li>
         <li>Copy the file you built to <code>ux0:data/nba2k16/nba2k16.psarc</code> over USB or FTP. Keep the exact name.</li>
         <li>Start <strong>NBA 2K16</strong> from the LiveArea.</li>
       </ol>
+    </section>
+
+    <section class="card" aria-labelledby="mods-title">
+      <div class="card-head">
+        <span class="step-num">+</span>
+        <div>
+          <h2 id="mods-title">Mods (Optional)</h2>
+          <p class="muted">Replace the game's files with your own, such as rosters. The original data is never changed.</p>
+        </div>
+      </div>
+
+<pre class="tree">ux0:data/nba2k16/mods/
+├── active.txt  ("my_mix")
+└── my_mix/
+    ├── roster.iff
+    └── nbaball.iff</pre>
+
+      <ol class="install-steps">
+        <li>Make a folder in <code>ux0:data/nba2k16/mods/</code>. Use only letters, digits, <code>_</code> and
+          <code>-</code> in its name.</li>
+        <li>Put your replacement files in it. Each needs the exact name of the game file it replaces.</li>
+        <li>Create <code>active.txt</code> in <code>mods/</code> and write the folder's name in it.</li>
+        <li>Close the game fully and start it again.</li>
+      </ol>
+
+      <p class="mods-note">Only the folder named in <code>active.txt</code> is used. To play without mods, delete or rename
+        <code>active.txt</code>.</p>
+
+      <h3 class="mods-heading">What works</h3>
+      <ul class="install-steps">
+        <li>Files must be in the 32-bit iOS format. A file the game doesn't recognize is ignored, and the original is
+          used.</li>
+        <li><code>roster.iff</code> is the starting roster, used in Quick Game. Saved rosters, seasons and careers keep
+          their own copy.</li>
+        <li>Files from the Android version don't work as they are. Its rosters need converting first; its jerseys,
+          faces, courts and balls can't be used.</li>
+        <li>PC NBA 2K14 files don't work.</li>
+        <li>The files of a mod can take up to about 490 MB in total.</li>
+      </ul>
     </section>
   </main>
 
