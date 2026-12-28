@@ -9,8 +9,7 @@ rejected with a reason. It works in current Chrome, Edge, Firefox and Safari and
 
 Copy the result to `ux0:data/nba2k16/nba2k16.psarc`.
 
-Use version 02.00 or later of the port. The page also explains how to install mods, and converts rosters made for the
-Android version (`roster.js`). Early builds can't run the game from an archive, whatever its name.
+Use version 02.00 or later of the port. The page also explains how to install mods. Early builds can't run the game from an archive, whatever its name.
 
 The console also needs:
 
@@ -38,8 +37,8 @@ playing. The archive is a PSARC 1.4 with uncompressed 64 KiB blocks.
 
 ## Development
 
-There is no build step: `index.html` and `app.js` are the page, `worker.js` runs the job, `packer.js` does the
-work, and `roster.js` converts Android rosters. The IPA is read in slices and the archive is written front to back, so memory use stays low.
+There is no build step: `index.html` and `app.js` are the page, `worker.js` runs the job, and `packer.js` does the
+work. The IPA is read in slices and the archive is written front to back, so memory use stays low.
 
 ```sh
 npm start                                        # http://127.0.0.1:8016
