@@ -1,5 +1,7 @@
 /* Page controller: one IPA in, nba2k16.psarc out. The work happens in worker.js. */
 
+import { RosterError, convertRoster } from "./roster.js";
+
 const $ = (id) => document.getElementById(id);
 const OUTPUT_NAME = "nba2k16.psarc";
 
@@ -38,8 +40,8 @@ function showError(message, hint) {
 }
 
 /* Fills the status area; `lines` are plain text, the first one in bold. */
-function showStatus(kind, lines) {
-  const status = $("statusIpa");
+function showStatus(kind, lines, id = "statusIpa") {
+  const status = $(id);
   status.replaceChildren();
   if (!lines.length) return;
   const pill = document.createElement("div");
@@ -120,13 +122,32 @@ function showResult(report, output) {
 }
 
 function download() {
-  if (!downloadUrl) return;
+  if (downloadUrl) saveAs(downloadUrl, OUTPUT_NAME);
+}
+
+function saveAs(url, name) {
   const link = document.createElement("a");
-  link.href = downloadUrl;
-  link.download = OUTPUT_NAME;
+  link.href = url;
+  link.download = name;
   document.body.append(link);
   link.click();
   link.remove();
+}
+
+async function convertRosterFile(source) {
+  $("rosterBtn").disabled = true;
+  try {
+    if (source.size > 64e6) throw new RosterError("This file is too large to be a roster.");
+    const { output, players, teams } = await convertRoster(new Uint8Array(await source.arrayBuffer()));
+    const url = URL.createObjectURL(new Blob([output]));
+    saveAs(url, "roster.iff");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    showStatus("ok", ["✔ Converted roster.iff downloaded", `${players} players, ${teams} teams`], "rosterStatus");
+  } catch (error) {
+    const reason = error instanceof RosterError ? error.message : "The roster could not be converted.";
+    showStatus("err", [`✖ ${source.name}`, reason], "rosterStatus");
+  }
+  $("rosterBtn").disabled = false;
 }
 
 const worker = new Worker("./worker.js", { type: "module" });
@@ -199,6 +220,12 @@ zone.addEventListener("drop", (event) => {
   if (event.dataTransfer.files[0]) selectFile(event.dataTransfer.files[0]);
 });
 buildBtn.addEventListener("click", startBuild);
+$("rosterBtn").addEventListener("click", () => $("rosterFile").click());
+$("rosterFile").addEventListener("change", (event) => {
+  const [source] = event.target.files;
+  event.target.value = "";
+  if (source) convertRosterFile(source);
+});
 downloadBtn.addEventListener("click", download);
 window.addEventListener("beforeunload", (event) => {
   if (building) event.preventDefault();
